@@ -90,8 +90,7 @@ public class AuthController {
             return ResponseEntity.badRequest().build();
         }
 
-        String encryptedPassword = new BCryptPasswordEncoder().encode(data.password());
-        User newUser = new User(data.email(), encryptedPassword);
+        User newUser = new User(data.email(), data.password());
 
         if (data.roles() != null && !data.roles().isEmpty()) {
             Set<String> nomesBuscados = new HashSet<>();
